@@ -78,7 +78,7 @@
   document.addEventListener("DOMContentLoaded", init);
 
   function init() {
-    document.getElementById('btnRefreshReport').addEventListener('click', loadDailyReport);
+    document.getElementById('btnRefreshReport').addEventListener('click', () => loadDailyReport(true));
     els.btnPick.addEventListener("click", () => els.fileInput.click());
     els.fileInput.addEventListener("change", () => handleFiles([...els.fileInput.files]));
     els.btnExportAll.addEventListener("click", exportAllReports);
@@ -118,7 +118,7 @@
     loadDailyReport();
   }
 
-  async function loadDailyReport() {
+  async function loadDailyReport(forceRefresh = false) {
     if (!API_URL) {
       setStatus("Esperando archivos. La carga automatica queda activa al configurar api-config.js.");
       return;
@@ -127,10 +127,18 @@
     const refresh = document.getElementById('btnRefreshReport');
     refresh.disabled = true;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
-    setStatus("Cargando el último reporte procesado desde el correo...");
+    const timeout = setTimeout(() => controller.abort(), 60000);
+    setStatus(forceRefresh ? "Buscando el último correo de márgenes..." : "Cargando el último reporte procesado desde el correo...");
     try {
       const url = new URL(API_URL);
+      if (forceRefresh) {
+        url.searchParams.set("accion", "actualizar");
+        url.searchParams.set("_", Date.now());
+        const updateResponse = await fetch(url.toString(), { cache: "no-store", signal: controller.signal });
+        if (!updateResponse.ok) throw new Error(`HTTP ${updateResponse.status}`);
+        const update = await updateResponse.json();
+        if (!update.ok) throw new Error(update.error || "No se pudo actualizar el reporte.");
+      }
       url.searchParams.set("accion", "reporte");
       url.searchParams.set("_", Date.now());
       const response = await fetch(url.toString(), { cache: "no-store", signal: controller.signal });
@@ -152,7 +160,7 @@
       );
       render();
     } catch (error) {
-      setStatus(`No pude cargar el reporte automático: ${error.name === 'AbortError' ? 'la conexión tardó demasiado' : error.message}. Podés reintentar o usar la carga manual.`);
+      setStatus(`No pude ${forceRefresh ? 'actualizar' : 'cargar'} el reporte automático: ${error.name === 'AbortError' ? 'la conexión tardó demasiado' : error.message}. Podés reintentar o usar la carga manual.`);
     } finally {
       clearTimeout(timeout);
       refresh.disabled = false;
