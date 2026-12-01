@@ -14,6 +14,8 @@ function normalize(data){
   if(!r.branches||typeof r.branches!=='object'||Array.isArray(r.branches))throw Error('Faltan los stocks por sucursal.');
   let stock=0;
   for(const [name,values] of Object.entries(r.branches)){
+   // Stock es el total de las sucursales, no otra sucursal.
+   if(text(name).toLocaleLowerCase('es')==='stock')continue;
    branches.add(name);
    const value=values?.[0];
    if(!Array.isArray(values)||value==null||text(value)===''||!Number.isFinite(Number(value)))throw Error('Hay un stock inválido en el reporte.');

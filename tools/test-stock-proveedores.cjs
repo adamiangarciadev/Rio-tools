@@ -38,3 +38,5 @@ test('importa columnas reales, preserva descripciones compuestas y consolida can
  assert.throws(()=>core.fromTables([{name:'Mal',rows:[['Otro']]}],'a.xls'),/columnas/);
  tables[0].rows[1][4]='error';assert.throws(()=>core.fromTables(tables,'a.xls'),/Cantidad inválida/);
 });
+
+test('excluye el total Stock de la API',()=>{const data=core.normalize({reportDate:'2026-11-30',records:[{supplier:'A',code:'1',color:'X',size:'1',branches:{Local:[1,0],Stock:[1,0]}},{supplier:'A',code:'2',color:'X',size:'1',branches:{Local:[-2,0],Web:[1,0],Stock:[-1,0]}}]});assert.deepEqual(data.rows.map(r=>r.stock),[1,-1]);assert.ok(!data.branches.includes('Stock'))});
