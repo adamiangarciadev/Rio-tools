@@ -79,6 +79,8 @@
 
   function init() {
     document.getElementById('btnRefreshReport').addEventListener('click', () => loadDailyReport(true));
+    document.getElementById('btnPreviousMonth').addEventListener('click', () => loadDailyReport(false, true));
+    document.getElementById('btnCurrentMonth').addEventListener('click', () => loadDailyReport());
     els.btnPick.addEventListener("click", () => els.fileInput.click());
     els.fileInput.addEventListener("change", () => handleFiles([...els.fileInput.files]));
     els.btnExportAll.addEventListener("click", exportAllReports);
@@ -118,17 +120,18 @@
     loadDailyReport();
   }
 
-  async function loadDailyReport(forceRefresh = false) {
+  async function loadDailyReport(forceRefresh = false, previousMonth = false) {
     if (!API_URL) {
       setStatus("Esperando archivos. La carga automatica queda activa al configurar api-config.js.");
       return;
     }
 
     const refresh = document.getElementById('btnRefreshReport');
-    refresh.disabled = true;
+    const reportButtons = [refresh, document.getElementById('btnPreviousMonth'), document.getElementById('btnCurrentMonth')];
+    reportButtons.forEach(button => { button.disabled = true; });
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60000);
-    setStatus(forceRefresh ? "Buscando el último correo de márgenes..." : "Cargando el último reporte procesado desde el correo...");
+    setStatus(previousMonth ? "Buscando el reporte del mes anterior..." : forceRefresh ? "Buscando el último correo de márgenes..." : "Cargando el último reporte procesado desde el correo...");
     try {
       const url = new URL(API_URL);
       if (forceRefresh) {
@@ -139,7 +142,7 @@
         const update = await updateResponse.json();
         if (!update.ok) throw new Error(update.error || "No se pudo actualizar el reporte.");
       }
-      url.searchParams.set("accion", "reporte");
+      url.searchParams.set("accion", previousMonth ? "mes_anterior" : "reporte");
       url.searchParams.set("_", Date.now());
       const response = await fetch(url.toString(), { cache: "no-store", signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -154,16 +157,16 @@
       state.aggregates = buildAggregates(rows);
       if (payload.meta?.period) els.periodInput.value = payload.meta.period;
       setStatus(
-        `${fmtInt(rows.length)} filas cargadas automaticamente. `
+        `${previousMonth ? 'Mes anterior' : 'Mes actual'}: ${fmtInt(rows.length)} filas cargadas automáticamente. `
         + `Correo: ${payload.meta?.messageDate || "sin fecha"}. `
-        + `Actualizado: ${payload.meta?.updatedAt || "sin fecha"}.`
+        + (payload.meta?.updatedAt ? `Actualizado: ${payload.meta.updatedAt}.` : "")
       );
       render();
     } catch (error) {
       setStatus(`No pude ${forceRefresh ? 'actualizar' : 'cargar'} el reporte automático: ${error.name === 'AbortError' ? 'la conexión tardó demasiado' : error.message}. Podés reintentar o usar la carga manual.`);
     } finally {
       clearTimeout(timeout);
-      refresh.disabled = false;
+      reportButtons.forEach(button => { button.disabled = false; });
     }
   }
 
