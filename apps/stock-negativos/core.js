@@ -12,7 +12,9 @@ function normalize(data){
    if(text(branch).toLocaleLowerCase('es')==='stock')continue;
    const value=values?.[0];
    if(!Array.isArray(values)||value==null||text(value)===''||!Number.isFinite(Number(value)))throw Error('Hay un stock inválido en el reporte.');
-   const row={branch:text(branch),supplier:description(r.supplier)||'Sin proveedor',article:text(r.code),color:description(r.color),size:description(r.size),stock:Number(value)};
+   const branchName=text(branch);
+   const sharedBranch=['avellaneda 3249','web'].includes(branchName.toLocaleLowerCase('es'))?'Avellaneda 3249 + Web':branchName;
+   const row={branch:sharedBranch,supplier:description(r.supplier)||'Sin proveedor',article:text(r.code),color:description(r.color),size:description(r.size),stock:Number(value)};
    const key=JSON.stringify([row.branch,row.supplier,row.article,row.color,row.size]);
    if(rows.has(key))rows.get(key).stock+=row.stock;else rows.set(key,row);
   }
