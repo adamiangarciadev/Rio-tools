@@ -20,3 +20,15 @@
 .rio-app #records .card-right{gap:7px}
 .rio-app #records .card-right .btn{padding:7px 10px;font-size:11px;min-height:34px}
 @media(max-width:520px){.rio-app #picking-dialog{padding:14px}.rio-app #picking-dialog #pick-scan-form{flex-wrap:wrap}.rio-app #picking-dialog #pick-scan-form label{flex-basis:100%}}
+
+/* Pickings guardados de remitos no listados */
+#cont-history-list{display:grid;gap:10px;margin-top:12px}
+.cont-history-card{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--rio-border,#d9c5bf);border-radius:10px;background:var(--rio-surface,#fff)}
+.cont-history-details{flex:1;min-width:0;display:grid;gap:7px;overflow-wrap:anywhere}
+.cont-history-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.cont-history-heading strong{font-size:15px}
+.cont-history-heading time,.cont-history-meta{font-size:12px;color:var(--rio-text-muted,#665b58)}
+.cont-history-route{font-size:13px;font-weight:600}
+.cont-history-meta{display:flex;flex-wrap:wrap;gap:4px 16px}
+#cont-history-list .cont-history-download{flex:0 0 auto;width:auto;min-width:135px;margin:0}
+@media(max-width:520px){.cont-history-card{align-items:stretch;flex-direction:column;gap:12px}#cont-history-list .cont-history-download{width:100%}}
