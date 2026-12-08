@@ -40,8 +40,31 @@ async function load(){
     $('movesList').innerHTML='<div class="empty">No se pudo cargar el reporte de stock.<br>Usá Actualizar reporte para volver a intentar.</div>';
   }finally{clearTimeout(timeout);$('reloadBtn').disabled=false;$('movesList').setAttribute('aria-busy','false')}
 }
-function exportMoves(){const rows=[['Código','Descripción','Proveedor','Clasificación','Grupo','Color','Talle','Desde','Hacia','Cantidad','Stock actual origen','Stock proyectado origen','Stock actual destino','Stock proyectado destino']];for(const item of state.results){const next=projected(item);for(const m of included(item))rows.push([item.variant.code,item.variant.name,item.variant.supplier,item.variant.classification,item.variant.group,item.variant.color,item.variant.size,m.from,m.to,m.qty,item.current[m.from]||0,next[m.from]||0,item.current[m.to]||0,next[m.to]||0]);}if(rows.length===1)return toast('No hay movimientos para exportar');const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download=`equiparacion-stock-${state.data.reportDate}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast(`${fmt.format(rows.length-1)} movimientos exportados`)}
-function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[=+@-]/.test(s))s="'"+s;return /[",\n]/.test(s)?`"${s.replaceAll('"','""')}"`:s}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function exportMoves(){
+  if(!window.XLSX)return toast('No se pudo cargar el generador de Excel');
+  const headers=['Destino','Proveedor / marca','Código','Descripción','Clasificación','Grupo','Color','Talle','Cantidad','Stock actual origen','Stock proyectado origen','Stock actual destino','Stock proyectado destino'];
+  const groups=new Map();let count=0;
+  for(const item of state.results){
+    const next=projected(item),v=item.variant;
+    for(const m of included(item)){
+      if(!groups.has(m.from))groups.set(m.from,[]);
+      groups.get(m.from).push([m.to,v.supplier||'Sin proveedor',v.code,v.name,v.classification,v.group,v.color,v.size,m.qty,item.current[m.from]||0,next[m.from]||0,item.current[m.to]||0,next[m.to]||0]);count++;
+    }
+  }
+  if(!count)return toast('No hay movimientos para exportar');
+  const book=XLSX.utils.book_new();
+  for(const site of SITES){
+    const moves=groups.get(site);if(!moves)continue;
+    moves.sort((a,b)=>String(a[0]).localeCompare(String(b[0]),'es',{numeric:true})||String(a[1]).localeCompare(String(b[1]),'es',{numeric:true})||String(a[2]).localeCompare(String(b[2]),'es',{numeric:true})||String(a[6]).localeCompare(String(b[6]),'es',{numeric:true})||String(a[7]).localeCompare(String(b[7]),'es',{numeric:true}));
+    const sheet=XLSX.utils.aoa_to_sheet([headers,...moves]);
+    sheet['!cols']=[24,25,20,38,20,20,18,12,12,18,20,18,20].map(wch=>({wch}));
+    sheet['!autofilter']={ref:sheet['!ref']};
+    XLSX.utils.book_append_sheet(book,sheet,site);
+  }
+  XLSX.writeFile(book,`equiparacion-stock-${state.data.reportDate}.xlsx`);
+  toast(`${fmt.format(count)} movimientos exportados`);
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 let searchTimer;['searchInput','codeInput','minStockInput'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{state.limit=20;render()},180)}));['branchSelect','supplierSelect','unitSelect','classificationSelect','lineSelect','groupSelect','colorSelect','sizeSelect','onlyStockInput','onlySalesInput','priorityInput','sortSelect'].forEach(id=>$(id).addEventListener('change',render));$('clearFiltersBtn').onclick=()=>{['searchInput','codeInput','branchSelect','supplierSelect','unitSelect','classificationSelect','lineSelect','groupSelect','colorSelect','sizeSelect'].forEach(id=>$(id).value='');$('minStockInput').value=4;$('onlyStockInput').checked=$('onlySalesInput').checked=false;$('priorityInput').checked=true;$('sortSelect').value='units';render()};$('movesList').addEventListener('change',e=>{const b=e.target.closest('[data-key]');if(!b)return;const chosen=b.dataset.key;state.excluded.has(chosen)?state.excluded.delete(chosen):state.excluded.add(chosen);render();const next=Array.from($('movesList').querySelectorAll('[data-key]')).find(input=>input.dataset.key===chosen);next?.focus({preventScroll:true})});$('restoreBtn').onclick=()=>{state.excluded.clear();render()};$('moreBtn').onclick=()=>{state.limit+=20;render()};$('movesList').addEventListener('toggle',e=>{if(!e.target.isConnected||!e.target.matches('.move-card'))return;const id=e.target.dataset.variant;e.target.open?state.open.add(id):state.open.delete(id)},true);$('reloadBtn').onclick=load;$('exportBtn').onclick=exportMoves;load();
 
 })();
