@@ -1,4 +1,5 @@
 window.RioCatalog = [
+  {"slug":"consulta-stock","name":"Consulta de stock","description":"Stock unificado por artículo y local, listas 1 y 3 y diferencia porcentual.","area":"Depósito","areaId":"2","restricted":true},
   {"slug":"stock-negativos","name":"Stock negativo","description":"Stock negativo por sucursal, proveedor y variante, con descarga en Excel.","area":"Depósito","areaId":"2","restricted":true},
   {"slug":"objetivos-ventas-supervision","name":"Control de objetivos locales","description":"Objetivo de hoy, detalle de lunes a sábado y acumulado mensual por local.","area":"Supervisores","areaId":"5","restricted":true},
   {"slug":"vales","name":"Vales de personal","description":"Solicitudes mensuales, aprobación de efectivo y mercadería y exportación en imagen.","area":"Administración","areaId":"5","restricted":true},

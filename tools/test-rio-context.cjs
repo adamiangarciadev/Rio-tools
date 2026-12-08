@@ -117,3 +117,18 @@ test('stock equalization requires BOTH depot and supervisor session, including d
  });
 
 test('control de cajas está reservado a Administración con sesión vigente',()=>{for(const b of ['AV2','WEB','SARMIENTO','DEPOSITO']){const v=boot(b,'control-cajas-locales',true);assert.equal(v.api.canUse({slug:'control-cajas-locales',restricted:true}),false);assert.ok(v.redirect);}assert.ok(boot('ADMINISTRACION','control-cajas-locales',false).redirect);assert.equal(boot('ADMINISTRACION','control-cajas-locales',true).redirect,'');});
+
+test('consulta de stock exige Depósito y Supervisión en menú y enlace directo',()=>{
+ for(const branch of ['',...boot('DEPOSITO').api.branches])for(const unlocked of [false,true]){
+  const allowed=branch==='DEPOSITO'&&unlocked;
+  const {api,redirect}=boot(branch,'consulta-stock',unlocked);
+  assert.equal(api.canUse({slug:'consulta-stock',restricted:true}),allowed,`${branch}/${unlocked}`);
+  assert.equal(redirect==='',allowed,`${branch}/${unlocked}`);
+ }
+});
+test('consulta de stock no consulta datos cuando el acceso está denegado o falta el control',()=>{
+ const app=fs.readFileSync('apps/consulta-stock/app.js','utf8');
+ for(const RioContext of [undefined,{canUse:()=>false}])vm.runInNewContext(app,{window:{RioContext},fetch(){assert.fail('No debe consultar datos sin acceso')}});
+ const html=fs.readFileSync('apps/consulta-stock/index.html','utf8');
+ assert.match(html,/rio-access\.js" data-require-supervision="true"/);
+});
