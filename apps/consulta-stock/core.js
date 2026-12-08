@@ -16,7 +16,8 @@ function build(report,prices=[]){
   for(const [branch,values] of Object.entries(r.branches)){
    if(norm(branch)==='STOCK')continue;
    const v=values?.[0];if(!Array.isArray(values)||v==null||text(v)===''||!Number.isFinite(Number(v)))throw Error('Stock inválido.');
-   g.branches[branch]=(g.branches[branch]||0)+Number(v);g.stock+=Number(v);
+   const site=['AVELLANEDA 3249','WEB'].includes(norm(branch))?'Avellaneda 3249 + Web':text(branch);
+   g.branches[site]=(g.branches[site]||0)+Number(v);g.stock+=Number(v);
   }
  }
  return [...groups.values()].map(g=>({...g,names:[...g.names],suppliers:[...g.suppliers],units:[...g.units],classifications:[...g.classifications],categories:[...g.categories],variants:g.variants.size,prices:(index.get(norm(g.article))||[]).filter(p=>[...g.suppliers].some(s=>supplier(s)===supplier(p.proveedor))).map(p=>({...p,difference:Number.isFinite(p.lista1)&&p.lista1>0&&Number.isFinite(p.lista3)?(p.lista3-p.lista1)/p.lista1:null}))})).sort((a,b)=>b.stock-a.stock||a.article.localeCompare(b.article,'es',{numeric:true}));

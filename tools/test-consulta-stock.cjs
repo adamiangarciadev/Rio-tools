@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),core=requ
 const record=(size,branches,extra={})=>({code:'05-5617',supplier:'05 SIGRY',article:'Corpiño',unit:'UNI Unidad',classification:'DISC Discontinuo',color:'Rojo',size,branches,...extra});
 test('una fila por artículo; suma variantes, locales y negativos sin duplicar total',()=>{
  const rows=core.build({reportDate:'2026-12-08',records:[record('90',{Local:[10],Web:[-2],Stock:[8]}),record('95',{Local:[4],Web:[3],Stock:[7]}),record('90',{Local:[20]},{code:'05-5618'})]});
- assert.equal(rows.length,2);assert.equal(rows[0].article,'05-5618');assert.equal(rows[1].stock,15);assert.deepEqual(rows[1].branches,{Local:14,Web:1});assert.equal(rows[1].variants,2);
+ assert.equal(rows.length,2);assert.equal(rows[0].article,'05-5618');assert.equal(rows[1].stock,15);assert.deepEqual(rows[1].branches,{Local:14,'Avellaneda 3249 + Web':1});assert.equal(rows[1].variants,2);
 });
 test('cruza por artículo y proveedor; conserva precios por talle y no divide por cero',()=>{
  const prices=[{articulo:'05-5617',proveedor:'SIGRY',talle:'90',lista1:100,lista3:150},{articulo:'05-5617',proveedor:'SIGRY',talle:'95',lista1:0,lista3:200},{articulo:'05-5617',proveedor:'OTRO',lista1:1,lista3:2}];
@@ -19,4 +19,18 @@ test('categorías reales, faltantes y mixtas filtran artículos completos',()=>{
  assert.equal(core.filter(rows,{category:'Sin categoría'})[0].article,'002');
  assert.equal(core.filter(rows,{category:'Trajes de baño'})[0].article,'003');
  assert.equal(core.filter(rows,{category:'Medias'}).length,0);
+});
+
+
+test('Avellaneda 3249 y Web son un solo local, sumando negativos y todas las variantes',()=>{
+ const [row]=core.build({reportDate:'2026-12-08',records:[record('90',{'Avellaneda 3249':[-11],Web:[404],'Avellaneda 2900':[83],Stock:[476]}),record('95',{'Avellaneda 3249':[3],Web:[-2],Stock:[1]})]});
+ assert.deepEqual(row.branches,{'Avellaneda 3249 + Web':394,'Avellaneda 2900':83});
+ assert.equal(row.stock,477);
+ assert.equal(Object.values(row.branches).reduce((a,b)=>a+b,0),row.stock);
+});
+test('mantiene el local compartido aunque solo llegue una de las dos fuentes',()=>{
+ for(const [branch,value] of [['Web',-5],['Avellaneda 3249',8]]){
+  const [row]=core.build({reportDate:'2026-12-08',records:[record('90',{[branch]:[value]})]});
+  assert.deepEqual(row.branches,{'Avellaneda 3249 + Web':value});assert.equal(row.stock,value);
+ }
 });

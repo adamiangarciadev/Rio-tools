@@ -17,3 +17,7 @@ RIO Tools. Spanish interface. User requests portfolio-quality professional desig
 
 ## Identidad suministrada por el usuario
 La carpeta `01_Identidad` es la autoridad de marca de toda la suite: logotipos originales, paleta RGB y tipografías Gotham/Gotham Rounded. Sustituye al logotipo tipográfico inventado y a la paleta del primer rediseño.
+
+## Regla de stock por local
+
+Siempre que se trabaje con stock, Avellaneda 3249 y Web se consideran un solo local, «Avellaneda 3249 + Web»: sumar ambos valores, incluidos negativos, antes de mostrar o evaluar el stock del local. Avellaneda 2900 se mantiene separado.

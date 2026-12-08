@@ -2,7 +2,7 @@
 
 App estática de RÍO Tools: `apps/consulta-stock/`. Acceso desde Depósito con Supervisión, igual que Stock para proveedores.
 
-Consume el reporte completo de `revision-stock/api-config.js` y las listas 1 y 3 de `precios-web/api-config.js`. No cambia ninguna fuente. Agrupa por código de artículo, suma todas las variantes y locales, conserva negativos y omite la columna total Stock. El detalle muestra cada local de la fuente por separado.
+Consume el reporte completo de `revision-stock/api-config.js` y las listas 1 y 3 de `precios-web/api-config.js`. No cambia ninguna fuente. Agrupa por código de artículo, suma todas las variantes y locales, conserva negativos y omite la columna total Stock. El detalle considera Avellaneda 3249 y Web como un solo local: «Avellaneda 3249 + Web». Suma ambos stocks, incluidos negativos, antes de mostrarlo; Avellaneda 2900 sigue separado.
 
 Cruza precios por artículo y proveedor (ignorando código numérico inicial del proveedor). Conserva cada talle; presenta rangos cuando hay distintos precios y calcula la diferencia por cada par: `(lista3-lista1)/lista1`. Precios ausentes y base cero se muestran sin diferencia. Los filtros seleccionan artículos completos, sin reducir su stock a una variante. Paginación de 50 artículos, orden descendente de stock.
 
