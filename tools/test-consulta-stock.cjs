@@ -10,3 +10,13 @@ test('cruza por artículo y proveedor; conserva precios por talle y no divide po
  assert.equal(core.filter([row],{article:'5617',unit:'UNI Unidad',classification:'DISC Discontinuo',supplier:'05 SIGRY'}).length,1);assert.equal(core.filter([row],{query:'inexistente'}).length,0);
 });
 test('rechaza stock vacío o inválido',()=>{for(const value of ['',null,'mal'])assert.throws(()=>core.build({reportDate:'2026-12-08',records:[record('90',{Local:[value]})]}),/inválido/)});
+
+test('categorías reales, faltantes y mixtas filtran artículos completos',()=>{
+ const rows=core.build({reportDate:'2026-12-08',records:[record('90',{Local:[10]},{group:'CORSETERIA CORSETERIA'}),record('95',{Local:[5]},{group:'BOXER BOXER'}),record('90',{Local:[3]},{code:'002',group:''}),record('90',{Local:[2]},{code:'003',group:'T. DE BAÑO TRAJES DE BAÑO'})]});
+ assert.deepEqual(rows[0].categories,['Corsetería','Bóxer']);
+ const filtered=core.filter(rows,{category:'Bóxer'});assert.equal(filtered.length,1);assert.equal(filtered[0].stock,15);assert.equal(filtered[0].variants,2);
+ assert.equal(core.filter(rows,{query:'corseteria'}).length,1);
+ assert.equal(core.filter(rows,{category:'Sin categoría'})[0].article,'002');
+ assert.equal(core.filter(rows,{category:'Trajes de baño'})[0].article,'003');
+ assert.equal(core.filter(rows,{category:'Medias'}).length,0);
+});

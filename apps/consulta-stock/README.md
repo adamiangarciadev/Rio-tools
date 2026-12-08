@@ -9,3 +9,5 @@ Cruza precios por artículo y proveedor (ignorando código numérico inicial del
 Validación: `node --test tools/test-consulta-stock.cjs tools/test-stock-proveedores.cjs tools/test-stock-negativos.cjs`.
 
 Verificación con fuentes reales el 08/12/2026: 52.704 registros de stock del 07/12; 6.418 artículos unificados; 14.004 filas de precios del 08/12; 6.112 artículos con coincidencia de precios. La interfaz informa fechas y avisa si el stock es anterior al día actual.
+
+Categorías: toma el campo `group` del reporte de stock, muestra su descripción y permite filtrar y buscar por categoría. Los valores ausentes se identifican como «Sin categoría»; si las variantes difieren se conservan todas las categorías y el stock total del artículo.
