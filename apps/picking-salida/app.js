@@ -260,7 +260,7 @@
     list.forEach(v => {
       const o = document.createElement("option");
       o.value = v;
-      o.textContent = v;
+      o.textContent = v === "PUEYRREDON" && list === SUCURSALES ? "PUEYRREDÓN 115" : v;
       select.appendChild(o);
     });
   }
