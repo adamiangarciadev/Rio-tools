@@ -1,4 +1,5 @@
 window.RioCatalog = [
+  {"slug":"stock-valorizado","name":"Stock valorizado","description":"Prendas y costos CR y CB por local y proveedor, con exportación Excel.","area":"Depósito","areaId":"2","restricted":true},
   {"slug":"consulta-stock","name":"Consulta de stock","description":"Stock unificado por artículo y local, listas 1 y 3 y diferencia porcentual.","area":"Depósito","areaId":"2","restricted":true},
   {"slug":"stock-negativos","name":"Stock negativo","description":"Stock negativo por sucursal, proveedor y variante, con descarga en Excel.","area":"Depósito","areaId":"2","restricted":true},
   {"slug":"objetivos-ventas-supervision","name":"Control de objetivos locales","description":"Objetivo de hoy, detalle de lunes a sábado y acumulado mensual por local.","area":"Supervisores","areaId":"5","restricted":true},

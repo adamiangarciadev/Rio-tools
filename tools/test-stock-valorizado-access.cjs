@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+test('no consulta el reporte sin control de acceso o sin permiso',()=>{const code=fs.readFileSync('apps/stock-valorizado/app.js','utf8');for(const RioContext of [undefined,{canUse:()=>false}])vm.runInNewContext(code,{window:{RioContext},fetch(){assert.fail('Consulta sin permiso')}});const html=fs.readFileSync('apps/stock-valorizado/index.html','utf8');assert.match(html,/rio-access\.js" data-require-supervision="true"/);});
