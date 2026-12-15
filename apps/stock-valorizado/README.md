@@ -1,6 +1,6 @@
 # Stock valorizado
 
-Cargar el CSV adjunto de «Cubo zNube - Stock Valorizado diario mail». Las columnas Stock y Stock Valorizado por proveedor/local se suman para CR y CB, incluyendo negativos, fracciones y proveedor vacío. La fila Total General se excluye. Avellaneda 3249 y Web se consolidan. Exportación PDF completa o por local, para CR o CB, con fecha, totales y detalle de proveedores. La fecha se obtiene del nombre del CSV; si no está disponible, se informa la fecha del correo o se indica que falta.
+Cargar el CSV adjunto de «Cubo zNube - Stock Valorizado diario mail». Las columnas Stock y Stock Valorizado por proveedor/local se suman para CR y CB, incluyendo negativos, fracciones y proveedor vacío. La fila Total General se excluye. Avellaneda 3249 y Web se consolidan. Exportación PDF completa o por local, con CR y CB juntos, logo, fecha, totales y detalle de proveedores. Las filas con cantidad cero se omiten y los totales conservan todos los registros. La fecha se obtiene del nombre del CSV; si no está disponible, se informa la fecha del correo o se indica que falta.
 
 ## Correo automático
 
