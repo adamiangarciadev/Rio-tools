@@ -6,3 +6,8 @@
 @media(max-width:600px){.stock-workspace{gap:16px}.report-strip{flex-direction:column}.stock-filters{top:112px}.search-row{grid-template-columns:1fr 1fr;gap:10px}.article-search{grid-column:1/-1}.search-row>.text-button{grid-column:1/-1}.filter-grid{grid-template-columns:1fr 1fr}.criteria summary span,.advanced summary span{display:none}.stock-summary{display:grid;grid-template-columns:1fr 1fr;gap:20px}.stock-summary strong{font-size:24px}.panel-actions{width:100%;justify-content:space-between;gap:8px}.panel-actions button{font-size:11px!important}.move-card>summary{padding:14px;gap:10px}.stock-detail{padding:12px}.move-card h3{font-size:12px}.move-card summary>strong{font-size:12px}.stock-workspace .move-chip{padding:10px}.stock-table :is(th,td){padding:9px}.criteria{line-height:1.7}}
 
 .stock-table tbody th[scope=row]{background:transparent!important;color:var(--rio-text)!important}
+
+#normalFilters[hidden],#normalCriteria[hidden],#beautyPanel[hidden]{display:none}
+#beautyPanel{position:static;font-size:14px;line-height:1.5}
+#beautyCodes{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:10px;border:1px solid var(--rio-border);border-radius:8px;font:inherit;resize:vertical;color:inherit;background:var(--rio-bg)}
+#beautyStatus{display:block;overflow-wrap:anywhere;margin:8px 0}
