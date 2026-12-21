@@ -10,7 +10,7 @@
     { name: "CORRIENTES", url: "https://drive.google.com/file/d/1QD2f-MXv-jQV7h66wPixstFAQQUAsWc3/view?usp=drive_link" },
     { name: "SARMIENTO",  url: "https://drive.google.com/file/d/1IXMQvd-zQdqum8vwUCULcuHVzDRoVLCh/view?usp=drive_link" },
     { name: "CASTELLI",   url: "https://drive.google.com/file/d/1ogZ-uf169U5FItay1lrV3kSyRP74Opil/view?usp=drive_link" },
-    { name: "PUEYRREDON 115", url: "" },
+    { name: "PUEYRREDON 115", url: "./rio-beauty-pueyrredon-115.pdf" },
     { name: "WEB", url: "" },
   ];
 
@@ -59,7 +59,13 @@
       const item = PLANILLAS.find((x) => x.name === suc);
       if (!item?.url) return;
 
-      // descarga directa (Drive)
+      if (item.url.startsWith("./")) {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.download = item.url.slice(2);
+        link.click();
+        return;
+      }
       const direct = toDirectDownload(item.url);
 
       // abre en la misma pestaña para disparar descarga
@@ -69,7 +75,7 @@
 
   function initTarjetasUI() {
     const branch = window.RioContext?.branch;
-    const files = {AV2:'avellaneda',NAZCA:'nazca',QUILMES:'quilmes',CORRIENTES:'corrientes',LAMARCA:'lamarca',SARMIENTO:'sarmiento',CASTELLI:'castelli',WEB:'web'};
+    const files = {'PUEYRREDON 115':'pueyrredon',AV2:'avellaneda',NAZCA:'nazca',QUILMES:'quilmes',CORRIENTES:'corrientes',LAMARCA:'lamarca',SARMIENTO:'sarmiento',CASTELLI:'castelli',WEB:'web'};
     const file = files[branch];
     if (!file) return;
     $("tarjetasLocal").textContent = `${window.RioContext.label(branch)} · 10 tarjetas por hoja`;
