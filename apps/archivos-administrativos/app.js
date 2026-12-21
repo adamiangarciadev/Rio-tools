@@ -10,6 +10,7 @@
     { name: "CORRIENTES", url: "https://drive.google.com/file/d/1QD2f-MXv-jQV7h66wPixstFAQQUAsWc3/view?usp=drive_link" },
     { name: "SARMIENTO",  url: "https://drive.google.com/file/d/1IXMQvd-zQdqum8vwUCULcuHVzDRoVLCh/view?usp=drive_link" },
     { name: "CASTELLI",   url: "https://drive.google.com/file/d/1ogZ-uf169U5FItay1lrV3kSyRP74Opil/view?usp=drive_link" },
+    { name: "PUEYRREDON 115", url: "" },
     { name: "WEB", url: "" },
   ];
 

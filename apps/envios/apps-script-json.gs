@@ -401,7 +401,7 @@ function buscarResponsable_(codigo) {
 function resolverCentroInicial_(sucursal) {
   const s = normalizar_(sucursal);
   const pasanPorSarmiento = [
-    'CASTELLI',
+    'CASTELLI', 'PUEYRREDON 115',
     'CORRIENTES',
     'QUILMES'
   ];

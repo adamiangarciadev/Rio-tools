@@ -132,3 +132,13 @@ test('consulta de stock no consulta datos cuando el acceso está denegado o falt
  const html=fs.readFileSync('apps/consulta-stock/index.html','utf8');
  assert.match(html,/rio-access\.js" data-require-supervision="true"/);
 });
+
+test('Pueyrredon 115 limita el menú y las rutas a seis herramientas',()=>{
+  const allowed=['mercaderia-transito-v2','asistencia','archivos-administrativos','confirmacion-depositos','envios','incidentes'];
+  for(const slug of [...allowed,'vales','pedidos-web','objetivos-ventas-supervision','check-depositos','picking-salida']){
+    const {api,redirect}=boot('PUEYRREDON 115',slug,true);
+    assert.equal(api.canUse({slug}),allowed.includes(slug),slug);
+    assert.equal(!!redirect,!allowed.includes(slug),slug);
+    assert.equal(api.canonical('Pueyrredón 115'),api.branch);
+  }
+});

@@ -2,10 +2,10 @@
   'use strict';
   const root = new URL('../', document.currentScript.src);
   const KEY = 'rio_workspace_branch_v1';
-  const branches = ['AV2','NAZCA','LAMARCA','CORRIENTES','CASTELLI','QUILMES','SARMIENTO','WEB','DEPOSITO','ADMINISTRACION'];
+  const branches = ['AV2','NAZCA','LAMARCA','CORRIENTES','CASTELLI','PUEYRREDON 115','QUILMES','SARMIENTO','WEB','DEPOSITO','ADMINISTRACION'];
   const labels = {AV2:'Avellaneda 2',DEPOSITO:'Depósito',ADMINISTRACION:'Administración',CORRIENTES2:'Corrientes 2'};
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  const canonical = value => ({AVELLANEDA:'AV2',AVELLANEDA2:'AV2',AVELLANEDA3249:'AV2',AVELLANEDA2900:'NAZCA',AV1:'NAZCA',AVENIDAAVELLANEDA:'AV2',AVENIDAAVELLANEDA2:'AV2',CORRIENTES1:'CORRIENTES',DEPOSITOCENTRAL:'DEPOSITO'}[normalize(value)] || normalize(value));
+  const canonical = value => ({PUEYRREDON115:'PUEYRREDON 115',AVELLANEDA:'AV2',AVELLANEDA2:'AV2',AVELLANEDA3249:'AV2',AVELLANEDA2900:'NAZCA',AV1:'NAZCA',AVENIDAAVELLANEDA:'AV2',AVENIDAAVELLANEDA2:'AV2',CORRIENTES1:'CORRIENTES',DEPOSITOCENTRAL:'DEPOSITO'}[normalize(value)] || normalize(value));
   const label = value => String(labels[value] || value || '').toLocaleUpperCase('es-AR');
   const read = () => {try { const value=localStorage.getItem(KEY);return branches.includes(value)?value:'';}catch{return '';}};
   const branch=read();
@@ -20,6 +20,7 @@
     }
   }
   const profileApps = {
+    'PUEYRREDON 115': ['mercaderia-transito-v2','asistencia','archivos-administrativos','confirmacion-depositos','envios','incidentes'],
     ADMINISTRACION: ['vales','archivos-administrativos','control-cajas-locales','supervisores','asistencia-dashboard','check-depositos','objetivos-ventas-supervision'],
     WEB: ['movimientos-caja','archivos-administrativos','precios-web','categorizador','pedidos-web','pedidos-dashboard','clientes-contactar','banco-medios','asistencia','confirmacion-depositos','etiquetas','incidentes','objetivos-ventas']
   };
@@ -27,6 +28,7 @@
   const webOnlyApps = new Set(['pedidos-web','clientes-contactar','pedidos-dashboard','categorizador']);
   const localOrdersProfiles = new Set(['AV2','CORRIENTES','QUILMES']);
   const inProfile = slug => {
+    if (branch === 'PUEYRREDON 115') return profileApps[branch].includes(slug);
     if (slug === 'objetivos-ventas-supervision') return !!window.RioAccess?.isUnlocked();
     if (slug === 'vales') return branch === 'ADMINISTRACION' && !!window.RioAccess?.isUnlocked();
     if (slug === 'control-cajas-locales') return branch === 'ADMINISTRACION' && !!window.RioAccess?.isUnlocked();

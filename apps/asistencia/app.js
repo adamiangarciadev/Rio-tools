@@ -591,6 +591,7 @@
       const list = ((res.data && res.data.sucursales) ? res.data.sucursales : [])
         .map(s => String(s || "").trim().toUpperCase())
         .filter(s => s && !HIDDEN_SUCURSALES.has(s));
+      if (!list.includes("PUEYRREDON 115")) list.push("PUEYRREDON 115");
       for (const s of list) {
         const opt = document.createElement("option");
         opt.value = s;

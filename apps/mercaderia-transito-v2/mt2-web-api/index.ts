@@ -2,7 +2,7 @@
 // Public operational queries include trace_list/history; imports remain private.
 const url=Deno.env.get('SUPABASE_URL')!;
 const key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const branches=['SARMIENTO','NAZCA','AVELLANEDA 2','CORRIENTES','CASTELLI','MORENO','QUILMES','LAMARCA','DEPOSITO'];
+const branches=['SARMIENTO','NAZCA','AVELLANEDA 2','CORRIENTES','CASTELLI','PUEYRREDON 115','MORENO','QUILMES','LAMARCA','DEPOSITO'];
 const headers={apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'};
 const publicOrigin='https://adamiangarciadev.github.io';
 const allowedOrigin=(origin:string|null)=>!origin||origin===publicOrigin||/^http:\/\/(?:localhost|127\.0\.0\.1):\d{2,5}$/.test(origin);

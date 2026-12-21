@@ -11,11 +11,15 @@
   const SUCURSAL_ORIGEN_STORAGE_KEY = "rio_shipnow_sucursal_origen";
 
   const LOCALES_FALLBACK = [
-    "CASTELLI", "CORRIENTES", "QUILMES", "SARMIENTO",
+    "PUEYRREDON 115", "CASTELLI", "CORRIENTES", "QUILMES", "SARMIENTO",
     "LAMARCA", "NAZCA", "AVELLANEDA", "AVELLANEDA (WEB)"
   ];
 
   const LOCALES_FALLBACK_DATA = {
+    "PUEYRREDON 115": {
+      sucursal: "PUEYRREDON 115", domicilio: "AV PUEYRREDON 115",
+      localidad: "CABA", provincia: "CABA", cp: "1032", telefono: "11 5666-9191", pais: "AR"
+    },
     CASTELLI: {
       sucursal: "CASTELLI",
       domicilio: "CASTELLI 344",
