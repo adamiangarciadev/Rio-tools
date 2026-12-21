@@ -56,7 +56,7 @@ Deno.serve(async req=>{
    }else{
     params.set('select','id,version,estado,visible_en,data');
     params.set('order','data->>fecha.desc.nullslast,id.desc'); params.set('limit','50');
-    if(p.branch){if(!branches.includes(p.branch))throw Error('Sucursal inválida'); params.set('data->>hacia','eq.'+p.branch);}
+    if(p.branch){if(!branches.includes(p.branch))throw Error('Sucursal inválida'); params.set('data->>hacia',p.branch==='PUEYRREDON 115'?'in.(PUEYRREDON 115,PUEYRREDON,PUEYRREDÓN,PUEY,PRUPUEY,PUEYRREDON 49,PUEYRREDÓN 49,PUEY 49)':'eq.'+p.branch);}
     if(p.closed===true)params.set('estado','eq.CONFIRMADO OK');
     const search=String(p.search||'').trim().slice(0,100);
     if(search)params.set('data->>remito','ilike.*'+search.replace(/[\\%_*]/g,'')+'*');
