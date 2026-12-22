@@ -9,6 +9,10 @@
   const result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'No se pudo completar la operación');return result;
  }
  const status=text=>{$('statusMsg').textContent=text;};
+ function monitoringActive(){
+  const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+  return hour>=9&&hour<20;
+ }
  function empty(text){$('tableBody').innerHTML='<tr><td colspan="8">'+escape(text)+'</td></tr>';}
  function render(){
   if(!state.items.length){empty('No hay remitos pendientes de clientes para estos filtros.');return;}
@@ -55,7 +59,7 @@
    select.value=state.branch;select.disabled=true;select.closest('.field').hidden=true;
    $('currentSucursal').textContent=state.branch||'Sin seleccionar';
    if(!state.branch){empty('Elegí la sucursal desde el inicio.');status('No hay sucursal seleccionada.');return;}
-   await load();setInterval(()=>{if(!document.hidden&&!state.busy&&!state.loading)load();},30000);
+   await load();setInterval(()=>{if(monitoringActive()&&!document.hidden&&!state.busy&&!state.loading)load();},30000);
   }catch(e){empty('No se pudo conectar.');status(e.message);}
  }
  document.addEventListener('DOMContentLoaded',init);
