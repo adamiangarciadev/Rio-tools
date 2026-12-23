@@ -29,5 +29,6 @@ const v=s.sync;$('sync-label').textContent=v.running?`${v.phase||'Buscando noved
 $('sync-run').onclick=async()=>{try{await api('sync',{});await status();}catch(e){$('message').textContent=e.message;}};
 $('refresh').onclick=()=>{load();status();};['branch','state'].forEach(id=>$(id).onchange=()=>{offset=0;load();});let timer;$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{offset=0;load();},300);};$('prev').onclick=()=>{offset=Math.max(0,offset-50);load();};$('next').onclick=()=>{offset+=50;load();};
 const archiveButton=$('archive-picking');archiveButton.hidden=!window.RioAccess?.isUnlocked();archiveButton.onclick=()=>{if(!window.RioAccess?.isUnlocked())return;archive=!archive;archiveButton.textContent=archive?'Volver a pendientes':'Consultar históricos / TXT';offset=0;load();};
-status().then(load);setInterval(()=>{if(!document.hidden){if(!busy)load();status();}},15000);
+function monitoringActive(now=new Date()){const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',hourCycle:'h23'}).format(now));return hour>=9&&hour<20;}
+status().then(load);setInterval(()=>{if(monitoringActive()&&!document.hidden){if(!busy)load();status();}},15000);
 })();
